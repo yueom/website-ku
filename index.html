@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SDN Binayatama</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+  <!-- Sidebar -->
+  <div id="mySidebar" class="sidebar closed">
+    <a href="#profil" data-icon="🏫">Profil</a>
+    <a href="#akademik" data-icon="📚">Akademik</a>
+    <a href="#galeri" data-icon="📸">Galeri</a>
+    <a href="#penghargaan" data-icon="🏆">Penghargaan</a>
+    <a href="#guru" data-icon="👩‍🏫">Guru</a>
+    <a href="#berita" data-icon="📰">Berita</a>
+    <a href="#kontak" data-icon="📞">Kontak</a>
+
+    <!-- Sub-menu Akademik -->
+    <div class="submenu akademik-menu">
+      <a href="#program-unggulan" data-icon="⭐">Program Unggulan</a>
+      <a href="#kurikulum" data-icon="📖">Kurikulum</a>
+      <a href="#jadwal" data-icon="🕒">Jadwal Pelajaran</a>
+      <a href="#kalender" data-icon="📅">Kalender Akademik</a>
+      <a href="#ekskul" data-icon="🎨">Ekstrakurikuler</a>
+    </div>
+  </div>
+
+  <!-- Tombol buka/tutup -->
+  <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+
+  <!-- Konten utama -->
+  <div class="container">
+    <header>
+      <h1>SDN Binayatama</h1>
+      <p>Mendidik dengan Hati, Mencetak Generasi Hebat</p>
+    </header>
+<br><br>
+    <div class="section" id="profil">
+      <h2>Profil Sekolah</h2>
+      <p>SDN Binayatama adalah sekolah dasar negeri yang berlokasi di Citayam. Berdiri sejak tahun 2015, sekolah ini berkomitmen mencetak generasi yang cerdas, berkarakter, dan berakhlak mulia. Dengan lingkungan belajar yang nyaman serta guru-guru profesional, SDN Binayatama terus mengembangkan pembelajaran yang aktif, kreatif, dan menyenangkan.</p>
+      <div style="text-align:center;">
+        <img src="image/school.jpg" alt="Foto Sekolah">
+        <div style="margin-top: 30px;">
+          <a href="form.html" class="daftar-btn">Daftar Sebagai Siswa Baru</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="akademik">
+      <h2>Akademik & Pembelajaran</h2>
+      
+      <!-- Program Unggulan -->
+      <div class="akademik-subsection">
+        <h3>Program Unggulan Sekolah</h3>
+        <div class="program-unggulan">
+          <div class="program-card">
+            <span class="program-icon">🌱</span>
+            <h4>Green School Program</h4>
+            <p>Program peduli lingkungan dan pengembangan sekolah hijau berkelanjutan.</p>
+          </div>
+          <div class="program-card">
+            <span class="program-icon">💻</span>
+            <h4>Digital Learning</h4>
+            <p>Pembelajaran berbasis teknologi dengan lab komputer modern.</p>
+          </div>
+          <div class="program-card">
+            <span class="program-icon">🌟</span>
+            <h4>Character Building</h4>
+            <p>Pengembangan karakter dan kepemimpinan siswa.</p>
+          </div>
+          <div class="program-card">
+            <span class="program-icon">🎨</span>
+            <h4>Creative Arts</h4>
+            <p>Program pengembangan seni dan kreativitas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kurikulum -->
+      <div class="akademik-subsection">
+        <h3>Kurikulum</h3>
+        <div class="kurikulum-info">
+          <p>SDN Binayatama menerapkan <strong>Kurikulum Merdeka</strong> yang berfokus pada:</p>
+          <br>
+          <ul class="kurikulum-list">
+            <li>Pembelajaran berbasis proyek</li>
+            <li>Pengembangan karakter dan profil pelajar Pancasila</li>
+            <li>Literasi dan numerasi</li>
+            <li>Pembelajaran aktif dan kolaboratif</li>
+            <li>Pengembangan kompetensi digital</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Jadwal Pelajaran -->
+      <div class="akademik-subsection">
+        <h3>Jadwal Pelajaran</h3>
+        <div class="jadwal-tabs">
+          <div class="tab-buttons">
+            <button class="tab-btn active" onclick="showJadwal(1)">Kelas 1</button>
+            <button class="tab-btn" onclick="showJadwal(2)">Kelas 2</button>
+            <button class="tab-btn" onclick="showJadwal(3)">Kelas 3</button>
+            <button class="tab-btn" onclick="showJadwal(4)">Kelas 4</button>
+            <button class="tab-btn" onclick="showJadwal(5)">Kelas 5</button>
+            <button class="tab-btn" onclick="showJadwal(6)">Kelas 6</button>
+          </div>
+          <div id="jadwalContent" class="jadwal-content">
+            <!-- Jadwal akan diisi melalui JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Kalender Akademik -->
+      <div class="akademik-subsection">
+        <h3>Kalender Akademik 2025/2026</h3>
+        <div class="kalender-akademik">
+          <div class="kalender-item">
+            <div class="kalender-bulan">Juli - September 2025</div>
+            <ul>
+              <li>17-19 Juli: Masa Orientasi Siswa Baru</li>
+              <li>20 Juli: Awal Semester Ganjil</li>
+              <li>17 Agustus: Upacara Kemerdekaan</li>
+              <li>25-30 September: Ujian Tengah Semester</li>
+            </ul>
+          </div>
+          <div class="kalender-item">
+            <div class="kalender-bulan">Oktober - Desember 2025</div>
+            <ul>
+              <li>5 Oktober: Hari Guru Nasional</li>
+              <li>10 November: Upacara Hari Pahlawan</li>
+              <li>1-14 Desember: Ujian Akhir Semester</li>
+              <li>23 Desember: Pembagian Rapor</li>
+            </ul>
+          </div>
+          <div class="kalender-item">
+            <div class="kalender-bulan">Januari - Maret 2026</div>
+            <ul>
+              <li>2 Januari: Awal Semester Genap</li>
+              <li>21 April: Kartini Day</li>
+              <li>15-20 Maret: Ujian Tengah Semester</li>
+            </ul>
+          </div>
+          <div class="kalender-item">
+            <div class="kalender-bulan">April - Juni 2026</div>
+            <ul>
+              <li>1-15 Mei: Ujian Sekolah (Kelas 6)</li>
+              <li>1-14 Juni: Ujian Akhir Semester</li>
+              <li>20 Juni: Pembagian Rapor</li>
+              <li>21-30 Juni: Libur Akhir Tahun</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ekstrakurikuler -->
+      <div class="akademik-subsection">
+        <h3>Ekstrakurikuler</h3>
+        <div class="ekskul-container">
+          <div class="ekskul-card">
+            <img src="image/pramuka.jpg" alt="Pramuka">
+            <h4>Pramuka</h4>
+            <p>Setiap Jumat, 14:00 - 16:00</p>
+          </div>
+          <div class="ekskul-card">
+            <img src="image/futsal.jpg" alt="Futsal">
+            <h4>Futsal</h4>
+            <p>Setiap Sabtu, 08:00 - 10:00</p>
+          </div>
+          <div class="ekskul-card">
+            <img src="image/dance.jpg" alt="Tari">
+            <h4>Seni Tari</h4>
+            <p>Setiap Rabu, 14:00 - 16:00</p>
+          </div>
+          <div class="ekskul-card">
+            <img src="image/musik.jpg" alt="Musik">
+            <h4>Seni Musik</h4>
+            <p>Setiap Kamis, 14:00 - 16:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- Galeri -->
+    <div class="section" id="galeri">
+      <h2>Galeri Sekolah</h2>
+      <div class="galeri-container">
+        <div class="galeri-item">
+          <img src="images/galeri1.jpg" alt="Kegiatan Belajar" onclick="openImage(this.src)">
+          <p>Kegiatan Belajar di Kelas</p>
+        </div>
+        <div class="galeri-item">
+          <img src="images/galeri2.jpg" alt="Upacara Bendera" onclick="openImage(this.src)">
+          <p>Upacara Bendera</p>
+        </div>
+        <div class="galeri-item">
+          <img src="images/galeri3.jpg" alt="Kegiatan Olahraga" onclick="openImage(this.src)">
+          <p>Kegiatan Olahraga</p>
+        </div>
+        <div class="galeri-item">
+          <img src="images/galeri4.jpg" alt="Perpustakaan" onclick="openImage(this.src)">
+          <p>Perpustakaan Sekolah</p>
+        </div>
+        <div class="galeri-item">
+          <img src="images/galeri5.jpg" alt="Lab Komputer" onclick="openImage(this.src)">
+          <p>Laboratorium Komputer</p>
+        </div>
+        <div class="galeri-item">
+          <img src="images/galeri6.jpg" alt="Kegiatan Ekstrakurikuler" onclick="openImage(this.src)">
+          <p>Kegiatan Ekstrakurikuler</p>
+        </div>
+      </div>
+    </div>
+
+  <!-- Penghargaan -->
+    <div class="section" id="penghargaan">
+      <h2>Penghargaan Sekolah</h2>
+      <div class="penghargaan-container">
+        <div class="penghargaan-item">
+          <div class="penghargaan-icon">🏆</div>
+          <div class="penghargaan-info">
+            <h3>Sekolah Adiwiyata Tingkat Nasional</h3>
+            <p>2024 - Penghargaan untuk sekolah yang berhasil mengembangkan program peduli lingkungan</p>
+          </div>
+        </div>
+        <br>
+        <div class="penghargaan-item">
+          <div class="penghargaan-icon">🎯</div>
+          <div class="penghargaan-info">
+            <h3>Juara 1 Lomba Sekolah Sehat</h3>
+            <p>2024 - Tingkat Kabupaten Bogor</p>
+          </div>
+        </div>
+        <br>
+        <div class="penghargaan-item">
+          <div class="penghargaan-icon">📚</div>
+          <div class="penghargaan-info">
+            <h3>Prestasi Akademik Terbaik</h3>
+            <p>2023 - Peringkat 1 Rata-rata Nilai UN SD Se-Kecamatan</p>
+          </div>
+        </div>
+        <br>
+        <div class="penghargaan-item">
+          <div class="penghargaan-icon">🎨</div>
+          <div class="penghargaan-info">
+            <h3>Juara Umum FLS2N</h3>
+            <p>2023 - Festival dan Lomba Seni Siswa Nasional Tingkat Kota</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- Guru -->
+    <div class="section" id="guru">
+      <h2>Data Guru</h2>
+      <div class="guru-container" id="dataGuru"></div>
+    </div>
+
+  <!-- Berita -->
+    <div class="section" id="berita">
+      <h2>Berita Terbaru</h2>
+      <h3>Upacara Hari Kemerdekaan</h3>
+      <p>Pada tanggal 17 Agustus 2025, SDN Binayatama mengadakan upacara bendera dalam rangka memperingati Hari Kemerdekaan RI ke-80.</p>
+      <h3>Juara Lomba Cerdas Cermat</h3>
+      <p>Tim SDN Binayatama meraih juara 1 lomba Cerdas Cermat Tingkat Kecamatan!</p>
+    </div>
+
+  <!-- Kontak -->
+    <div class="section" id="kontak">
+      <h2>Kontak Kami</h2>
+      <p>Alamat: Jl. Pendidikan No. 10, Citayam</p>
+      <p>Telepon: (021) 12345678</p>
+      <p>Email: <a href="mailto:info@sdnbinayatama.sch.id">info@sdnbinayatama.sch.id</a></p>
+    </div>
+
+  <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 SDN Binayatama. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

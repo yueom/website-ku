@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form Pendaftaran</title>
+  <style>
+    /* Aurora Background */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(-45deg, #6a0dad, #3d40ff, #9b59b6, #5935f8);
+      background-size: 300% 400%;
+      animation: auroraMove 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 60px;
+    }
+
+    @keyframes auroraMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .form {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      backdrop-filter: blur(10px);
+      color: #fff;
+    }
+
+    .form h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background-color: rgba(255, 255, 255, 0.8);
+      color: #333;
+      font-size: 14px;
+      appearance: none;
+      box-sizing: border-box;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #6a0dad;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #4a077e;
+    }
+
+
+    @media (max-width: 768px) {
+      .form {
+        width: 90%;
+      }
+    }
+
+    /* Untuk HP */
+    @media (max-width: 768px) {
+      body {
+        font-size: 16px;
+      }
+    }
+  
+
+  </style>
+</head>
+<body>
+
+  <div class="form">
+
+    <h2>Form Pendaftaran Siswa</h2>
+    <div id="form">
+      <div class="form-group">
+        <label for="nama">Nama:</label>
+        <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+      </div>
+
+      <div class="form-group">
+        <label for="jenisKelamin">Jenis Kelamin:</label>
+        <select id="jenisKelamin">
+          <option value="">Pilih jenis kelamin</option>
+          <option value="Laki-laki">Laki-laki</option>
+          <option value="Perempuan">Perempuan</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="tanggalLahir">Tanggal Lahir:</label>
+        <input type="date" id="tanggalLahir">
+      </div>
+
+      <div class="form-group">
+        <label for="umur">Umur:</label>
+        <input type="number" id="umur" placeholder="Contoh: 17">
+      </div>
+      
+      <div class="form-group">
+        <label for="alamat">Alamat:</label>
+        <input type="text" id="alamat" placeholder="Masukkan alamat lengkap">
+      </div>
+
+      <button class="btn" onclick="simpanData()">Simpan</button>
+    </div>
+
+      <tbody>
+        <!-- Data akan dimasukkan di sini -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function simpanData() {
+      const nama = document.getElementById("nama").value;
+      const jenisKelamin = document.getElementById("jenisKelamin").value;
+      const tanggalLahir = document.getElementById("tanggalLahir").value;
+      const umur = document.getElementById("umur").value;
+      const alamat = document.getElementById("alamat").value;
+
+      if (!nama || !jenisKelamin || !tanggalLahir || !umur || !alamat) {
+        alert("Mohon lengkapi semua data.");
+        return;
+      }
+
+      const table = document.getElementById("dataTable").getElementsByTagName('tbody')[0];
+      const newRow = table.insertRow();
+
+      newRow.innerHTML = `
+        <td>${nama}</td>
+        <td>${jenisKelamin}</td>
+        <td>${tanggalLahir}</td>
+        <td>${umur}</td>
+        <td>${alamat}</td>
+      `;
+
+      document.getElementById("form").reset();
+    }
+  </script>
+
+</body>
+</html>
